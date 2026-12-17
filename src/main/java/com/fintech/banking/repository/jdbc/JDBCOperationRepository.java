@@ -26,7 +26,7 @@ public class JDBCOperationRepository implements OperationRepository {
 
     @Override
     public Operation save(Connection connection, Operation operation) {
-        String save = "insert into operations(account_id,operation_type,amount,transfer_id)values(?,?,?,?)returning *;";
+        String save = "insert into operations(account_id,type_operation,amount,transfer_id)values(?,?,?,?)returning *;";
         try(PreparedStatement statement = connection.prepareStatement(save)){
             statement.setLong(1,operation.accountId());
             statement.setString(2,operation.operationType().name());
@@ -52,7 +52,7 @@ public class JDBCOperationRepository implements OperationRepository {
             return;
         }
 
-        String sql = "insert into operations (account_id, type, amount, transfer_id) values (?, ?, ?, ?)";
+        String sql = "insert into operations (account_id, type_operation, amount, transfer_id) values (?, ?, ?, ?)";
         try(PreparedStatement statement = connection.prepareStatement(sql)){
             for (Operation operation : operations) {
                 statement.setLong(1, operation.accountId());
@@ -72,7 +72,7 @@ public class JDBCOperationRepository implements OperationRepository {
 
     @Override
     public List<Operation> findByAccountIdAndPeriod(long accountId, OffsetDateTime from, OffsetDateTime to) {
-        String sql = "Select * from operations where account_id = ? and created_at between ? and ? order by created_at desc;";
+        String sql = "Select * from operations where account_id = ? and created_at >= ? and created_at <= ? order by created_at desc;";
         try(Connection connection = source.getConnection();
         PreparedStatement statement = connection.prepareStatement(sql)){
             statement.setLong(1,accountId);
@@ -97,7 +97,7 @@ private Operation map(ResultSet set){
         try{
             Long id = set.getLong("id");
             Long accountId = set.getLong("account_id");
-            OperationType operationType = OperationType.valueOf(set.getString("operation_type"));
+            OperationType operationType = OperationType.valueOf(set.getString("type_operation"));
             BigDecimal amount = set.getBigDecimal("amount");
             UUID transferId = set.getObject("transfer_id", UUID.class);
             OffsetDateTime createdAt = set.getObject("created_at",OffsetDateTime.class);
