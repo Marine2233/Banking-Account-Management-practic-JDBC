@@ -2,7 +2,6 @@ package com.fintech.banking.repository;
 import com.fintech.banking.model.Operation;
 
 import java.sql.Connection;
-import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.List;
 

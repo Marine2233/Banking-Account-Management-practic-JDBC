@@ -58,10 +58,9 @@ public class ServiceAccount {
 
         return accountRepository.save(newAccount);
     }
-//Счёт и интервал [from, to); сортировка по created_at, затем id. Показать
-//суммы по типам и список операций.
+
     public AccountStatement extract(OffsetDateTime from, OffsetDateTime to, String accNum){
-        if (from == null || to == null || from.isAfter(to)){
+        if (from == null || to == null || !from.isBefore(to)){
             throw new BankingBusinessException("Невалидные параметры дат.");
         }
         if (accNum == null || accNum.isBlank()){

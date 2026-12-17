@@ -12,7 +12,7 @@ public class ServiceCustomer {
         this.repository = repository;
     }
 
-    public void registerClient(String fullName,String email){
+    public Customer registerClient(String fullName,String email){
 
         if(fullName == null ||fullName.isBlank()){
             throw new BankingBusinessException("Передано некорректное имя.");
@@ -25,7 +25,7 @@ public class ServiceCustomer {
             throw new BankingBusinessException("Email уже используется.");
         }
 
-            repository.save(new Customer(null, fullName.trim(), email, null));
+        return repository.save(new Customer(null, fullName.trim(), email, null));
     }
 
     public Customer getById(long id){
