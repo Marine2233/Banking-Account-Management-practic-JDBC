@@ -72,7 +72,7 @@ public class JDBCOperationRepository implements OperationRepository {
 
     @Override
     public List<Operation> findByAccountIdAndPeriod(long accountId, OffsetDateTime from, OffsetDateTime to) {
-        String sql = "Select * from operations where account_id = ? and created_at between ? and ? order by created_at desc;";
+        String sql = "Select * from operations where account_id = ? and between created_at >= ? and created_at <= ? order by created_at desc;";
         try(Connection connection = source.getConnection();
         PreparedStatement statement = connection.prepareStatement(sql)){
             statement.setLong(1,accountId);
