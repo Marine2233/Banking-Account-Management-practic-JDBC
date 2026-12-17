@@ -19,17 +19,9 @@ import java.sql.SQLException;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-/** Account save(Account account);
- Optional<Account> findById(long id);
- Optional<Account> findByNumber(String accountNumber);
- List<Account> findByCustomerId(long customerId);
- Optional<Account> findByIdForUpdate(Connection connection, long id);
- void updateBalance(Connection connection,long id, BigDecimal amount);
- void updateStatus(Connection connection,long id,AccountStatus newStatus);*/
 public class ServiceAccount {
     BigDecimal MAX_NUMERIC_19_2 = new BigDecimal("99999999999999999.99");
 
@@ -186,7 +178,7 @@ public class ServiceAccount {
                     throw new AccountBlockedException("Снятие ограничено блокировкой.");
                 }
                 if (forUpdate.balance().compareTo(amount) < 0){
-                    throw new BankingBusinessException("Сумма недостаточная для снятия.");
+                    throw new InsufficientFundsException("Сумма недостаточная для снятия.");
                 }
 
                 BigDecimal newBalance = forUpdate.balance().subtract(amount);

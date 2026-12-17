@@ -26,7 +26,7 @@ public class JDBCAccountRepository implements AccountRepository {
 
     @Override
     public Account save(Account account) {
-        String save = "Insert into accounts(customer_id,account_number,balance,currency,status) values(?,?,?,?,?) returning *;";
+        String save = "Insert into accounts(customer_id,account_num,balance,currency,status) values(?,?,?,?,?) returning *;";
         try(Connection connection = source.getConnection();
             PreparedStatement s = connection.prepareStatement(save)){
 
@@ -69,7 +69,7 @@ public class JDBCAccountRepository implements AccountRepository {
 
     @Override
     public Optional<Account> findByNumber(String accountNumber) {
-        String findByNumber = "Select * from accounts where account_number = ?";
+        String findByNumber = "Select * from accounts where account_num = ?";
         try(Connection connection = source.getConnection();
         PreparedStatement statement =connection.prepareStatement(findByNumber)){
             statement.setString(1,accountNumber);
@@ -118,8 +118,8 @@ public class JDBCAccountRepository implements AccountRepository {
     public void updateBalance(Connection connection, long id, BigDecimal amount) {
         String forUpdate = "update accounts set balance = ? where id = ? ;";
         try(PreparedStatement statement = connection.prepareStatement(forUpdate)){
-            statement.setLong(1,id);
-            statement.setBigDecimal(2,amount);
+            statement.setBigDecimal(1,amount);
+            statement.setLong(2,id);
 
             int update = statement.executeUpdate();
             if (update != 1){
@@ -154,7 +154,7 @@ public class JDBCAccountRepository implements AccountRepository {
         try {
             Long id = rs.getLong("id");
             Long customerId = rs.getLong("customer_id");
-            String accountNumber = rs.getString("account_number");
+            String accountNumber = rs.getString("account_num");
             BigDecimal balance = rs.getBigDecimal("balance");
             String currency = rs.getString("currency").trim();
             AccountStatus status = AccountStatus.valueOf(rs.getString("status"));
