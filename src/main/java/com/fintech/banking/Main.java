@@ -20,6 +20,7 @@ import java.time.OffsetDateTime;
 public class Main {
     public static void main(String[] args) {
         DatabaseConfig.migrate();
+
         DataSource dataSource = DatabaseConfig.getDataSource();
         JDBCCustomerRepository customerRepo = new JDBCCustomerRepository(dataSource);
         JDBCAccountRepository accountRepo = new JDBCAccountRepository(dataSource);
