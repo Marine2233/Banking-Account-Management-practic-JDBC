@@ -16,20 +16,10 @@ import java.util.Properties;
 public class DatabaseConfig {
     private static final DataSource DATA_SOURCE;
     static {
-        Properties properties = new Properties();
-        try(InputStream in = DatabaseConfig.class.getClassLoader().getResourceAsStream("db/db.properties")){
-            if (in == null){
-                throw new RuntimeException("Файл db.properties не найден.");
-            }
-            properties.load(in);
-
-        } catch (IOException e) {
-            throw new RuntimeException("Ошибка загрузки db.properties");
-        }
-        HikariConfig config = new HikariConfig();
-        config.setJdbcUrl(getEnvValue(properties.getProperty("db.url")));
-        config.setUsername(getEnvValue(properties.getProperty("db.user")));
-        config.setPassword(getEnvValue(properties.getProperty("db.password")));
+        HikariConfig config = new HikariConfig("db/db.properties");
+        config.setJdbcUrl(getEnvValue(config.getJdbcUrl()));
+        config.setUsername(getEnvValue(config.getUsername()));
+        config.setPassword(getEnvValue(config.getPassword()));
         config.setMaximumPoolSize(10);
         DATA_SOURCE = new HikariDataSource(config);
     }
