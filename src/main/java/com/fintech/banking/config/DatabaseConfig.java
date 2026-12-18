@@ -14,7 +14,9 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public class DatabaseConfig {
+
     private static final DataSource DATA_SOURCE;
+
     static {
         HikariConfig config = new HikariConfig("db/db.properties");
         config.setJdbcUrl(getEnvValue(config.getJdbcUrl()));
@@ -43,12 +45,9 @@ public class DatabaseConfig {
                  .load()
                  .migrate();
     }
-
     public static DataSource getDataSource(){
         return DATA_SOURCE;
     }
 
-    public static Connection connection()throws SQLException {
-        return DATA_SOURCE.getConnection();
-    }
+    public static Connection connection()throws SQLException {return DATA_SOURCE.getConnection();}
 }
